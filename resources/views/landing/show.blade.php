@@ -98,8 +98,8 @@
       </button>
     </div>
     <a href="#certs" class="certified" aria-label="BCSIR & BSTI Certified — সার্টিফিকেট দেখুন">
-      <span class="seal"><img src="{{ $bcsir }}" alt="BCSIR logo" width="56" height="56"></span>
-      <span class="seal"><img src="{{ $bsti }}" alt="BSTI logo" width="56" height="39"></span>
+      <span class="seal"><img src="{{ $bcsir }}" alt="BCSIR logo" width="36" height="36"></span>
+      <span class="seal"><img src="{{ $bsti }}" alt="BSTI logo" width="36" height="25"></span>
       <span class="certified-txt"><b>BCSIR &amp; BSTI</b><span>{!! $shield !!} Certified</span></span>
     </a>
     <p class="refund">{!! $shield !!} উপকারে না আসলে সম্পূর্ণ টাকা ফেরত!</p>

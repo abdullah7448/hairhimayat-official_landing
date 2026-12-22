@@ -406,14 +406,15 @@ body.lb-open{overflow:hidden}
 @media(min-width:620px){.hero-copy{padding:24px 28px}}
 
 /* certified strip (hero) */
-.certified{display:flex;width:max-content;max-width:100%;align-items:center;gap:10px;margin:0 auto 20px;padding:8px 18px 8px 8px;background:#fff;border:2px solid var(--green);border-radius:999px;text-decoration:none;box-shadow:0 8px 22px rgba(20,83,45,.14);position:relative}
-.certified::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:1px dashed rgba(21,128,61,.35);pointer-events:none}
-.seal{width:56px;height:56px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.certified{display:flex;width:max-content;max-width:100%;align-items:center;gap:6px;margin:0 auto 14px;padding:4px 12px 4px 4px;background:#fff;border:1.5px solid var(--green);border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(20,83,45,.10);position:relative}
+.certified::after{content:none}
+.seal{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
 .seal img{max-width:86%;max-height:86%;width:auto;height:auto;object-fit:contain}
 .seal:first-child img{max-width:100%;max-height:100%}
 .certified-txt{display:flex;flex-direction:column;text-align:left;line-height:1.15}
-.certified-txt b{font-family:var(--label);font-size:18px;color:var(--deep);letter-spacing:.02em}
-.certified-txt span{display:inline-flex;align-items:center;gap:4px;font-family:var(--label);font-weight:700;font-size:14px;color:#fff;background:var(--green);border-radius:6px;padding:2px 8px;margin-top:4px;width:max-content;text-transform:uppercase;letter-spacing:.08em}
+.certified-txt b{font-family:var(--label);font-size:13.5px;color:var(--deep);letter-spacing:.02em}
+.certified-txt span{display:inline-flex;align-items:center;gap:3px;font-family:var(--label);font-weight:700;font-size:10.5px;color:#fff;background:var(--green);border-radius:4px;padding:1px 6px;margin-top:2px;width:max-content;text-transform:uppercase;letter-spacing:.06em}
+.certified-txt span svg{width:12px;height:12px}
 
 /* efficacy */
 .prod-card{position:relative}
@@ -455,5 +456,6 @@ body.lb-open{overflow:hidden}
   .auth-logo{width:116px;height:116px}
   .eff li{font-size:17.5px}
 }
-@media(max-width:380px){.certified{padding-right:12px;gap:6px}.seal{width:46px;height:46px}.certified-txt b{font-size:16px}}
+@media(max-width:380px){.seal{width:32px;height:32px}.certified-txt b{font-size:12.5px}}
+@media(min-width:900px){.seal{width:44px;height:44px}.certified-txt b{font-size:15.5px}.certified-txt span{font-size:11.5px}}
 @media(min-width:900px){.hero{padding:30px 0 40px}}
