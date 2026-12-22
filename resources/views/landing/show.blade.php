@@ -89,10 +89,10 @@
 {{-- ── Hero ──────────────────────────────────────────────────── --}}
 <section data-section="hero" class="hero">
   <div class="wrap narrow hero-col">
-    <ul class="promise">
-      <li><span class="pi">{!! $shield !!}</span><span><b>৩০ দিনের</b> মানি ব্যাক গ্যারান্টি!</span></li>
-      <li><span class="pi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg></span><span><b>১৫ থেকে ৩০ দিনে</b> ৯৯.৯৯% রেজাল্ট!</span></li>
-    </ul>
+    <div class="hero-top">
+      <p class="ht-h"><span>৩০ দিনের</span> মানি ব্যাক গ্যারান্টি!</p>
+      <p class="ht-sub">১৫ থেকে ৩০ দিনে <b>৯৯.৯৯% রেজাল্ট!</b></p>
+    </div>
     <div class="video-box">
       <button type="button" class="yt" data-yt="S1hsY1Xqlfk" data-title="Hero ভিডিও" aria-label="ভিডিও চালু করুন">
         <img src="https://i.ytimg.com/vi/S1hsY1Xqlfk/hqdefault.jpg" alt="" width="480" height="360" fetchpriority="high">
