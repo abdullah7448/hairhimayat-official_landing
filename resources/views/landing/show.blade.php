@@ -54,8 +54,6 @@
   $check = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#15803D"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $arrow = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg>';
   $shield = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1.2 13.6l6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4z"/></svg>';
-  $waIcon = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
-  $callIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
 @endphp
 
 @section('title', (string) ($product->meta_title ?: 'স্ক্যাল্প কেয়ার কম্বো — BCSIR & BSTI Certified | Hedaaya'))
@@ -343,17 +341,6 @@
   <button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="পরের ছবি">&#8250;</button>
   <div class="lb-foot"><p class="lb-cap" id="lightboxCap"></p><span class="lb-count" id="lightboxCount"></span><small class="lb-tip"></small></div>
 </div>
-
-@if($waLink || $tel)
-<div class="hello" id="helloPop" hidden role="dialog" aria-label="যোগাযোগ">
-  <button type="button" class="hello-x" data-hello-close aria-label="বন্ধ করুন">&times;</button>
-  <p><b>হ্যালো স্যার 👋</b> অর্ডার করতে বা বিস্তারিত জানতে আমাদের ইনবক্স করুন।</p>
-  <div class="hello-btns">
-    @if($waLink)<a class="c-wa" href="{{ $waLink }}" target="_blank" rel="noopener" data-clarity-event="whatsapp_popup">{!! $waIcon !!} WhatsApp</a>@endif
-    @if($tel)<a class="c-call" href="tel:{{ $tel }}" data-clarity-event="call_popup">{!! $callIcon !!} Call Now</a>@endif
-  </div>
-</div>
-@endif
 
 @unless($recentOrder)
 <div class="sticky-order" id="stickyOrder">

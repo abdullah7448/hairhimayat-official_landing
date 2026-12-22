@@ -239,22 +239,6 @@
     if (c) clarityEvent(c.getAttribute('data-clarity-event'));
   });
 
-  /* ---------- "হ্যালো স্যার" contact popup: once per tab session, after 12 s, never over the order form ---------- */
-  (function helloPopup() {
-    var pop = document.getElementById('helloPop'); if (!pop) return;
-    var KEY = 'hh_hello_closed';
-    try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
-    var orderSec = document.getElementById('order');
-    function near() { if (!orderSec) return false; var r = orderSec.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
-    setTimeout(function () { if (!near()) pop.hidden = false; }, 12000);
-    pop.addEventListener('click', function (e) {
-      if (e.target.closest('[data-hello-close]') || e.target.closest('a')) {
-        pop.hidden = true;
-        try { sessionStorage.setItem(KEY, '1'); } catch (err) {}
-      }
-    });
-  })();
-
   /* ---------- checkout form ---------- */
   // Back/forward cache would show a stale form after ordering: reload to get the current state.
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
