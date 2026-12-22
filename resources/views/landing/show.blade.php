@@ -75,11 +75,6 @@
 @endsection
 
 @section('body')
-<div class="topbar" id="countdown" role="timer" aria-label="অফারের বাকি সময়">
-  <span class="tb-txt">অফারের বাকি আর মাত্র</span>
-  <span class="cd"><b data-cd="h">০০</b><i>ঘণ্টা</i><b data-cd="m">০০</b><i>মিনিট</i><b data-cd="s">০০</b><i>সেকেন্ড</i></span>
-</div>
-
 <header class="nav">
   <div class="wrap">
     <a class="nav-brand" href="{{ url('/') }}" aria-label="Hedaaya">
@@ -95,11 +90,9 @@
 <section data-section="hero" class="hero">
   <div class="wrap narrow hero-col">
     <ul class="promise">
-      <li><b>৩০ দিনের</b> মানি ব্যাক গ্যারান্টি!</li>
-      <li><b>১৫ থেকে ৩০ দিনে</b> ৯৯.৯৯% রেজাল্ট!</li>
+      <li><span class="pi">{!! $shield !!}</span><span><b>৩০ দিনের</b> মানি ব্যাক গ্যারান্টি!</span></li>
+      <li><span class="pi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.6l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg></span><span><b>১৫ থেকে ৩০ দিনে</b> ৯৯.৯৯% রেজাল্ট!</span></li>
     </ul>
-    <p class="narr">মলম, তেল, শ্যাম্পু, ঘরোয়া রেমেডি অনেক কিছু ট্রাই করেছেন? এবার বেছে নিন আসল সমাধান।</p>
-    <h1>সোরিয়াসিস, খুশকি ও ফাংগাল ইনফেকশন <span>দূর করতে স্ক্যাল্প কেয়ার কম্বো।</span></h1>
     <div class="video-box">
       <button type="button" class="yt" data-yt="S1hsY1Xqlfk" data-title="Hero ভিডিও" aria-label="ভিডিও চালু করুন">
         <img src="https://i.ytimg.com/vi/S1hsY1Xqlfk/hqdefault.jpg" alt="" width="480" height="360" fetchpriority="high">
@@ -111,8 +104,12 @@
       <span class="seal"><img src="{{ $bsti }}" alt="BSTI logo" width="56" height="39"></span>
       <span class="certified-txt"><b>BCSIR &amp; BSTI</b><span>{!! $shield !!} Certified</span></span>
     </a>
+    <p class="refund">{!! $shield !!} উপকারে না আসলে সম্পূর্ণ টাকা ফেরত!</p>
+    <div class="hero-copy">
+      <p class="narr">মলম, তেল, শ্যাম্পু, ঘরোয়া রেমেডি অনেক কিছু ট্রাই করেছেন? <b>এবার বেছে নিন আসল সমাধান।</b></p>
+      <h1>সোরিয়াসিস, খুশকি ও ফাংগাল ইনফেকশন <span>দূর করতে স্ক্যাল্প কেয়ার কম্বো।</span></h1>
+    </div>
     <a href="#order" class="btn-cta" data-order-cta="hero">এখনই অর্ডার করুন {!! $arrow !!}</a>
-    <p class="micro">উপকারে না আসলে সম্পূর্ণ টাকা ফেরত!</p>
   </div>
 </section>
 
