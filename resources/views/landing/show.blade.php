@@ -102,9 +102,9 @@
       <span class="seal"><img src="{{ $bsti }}" alt="BSTI logo" width="36" height="25"></span>
       <span class="certified-txt"><b>BCSIR &amp; BSTI</b><span>{!! $shield !!} Certified</span></span>
     </a>
-    <p class="refund">{!! $shield !!} উপকারে না আসলে সম্পূর্ণ টাকা ফেরত!</p>
+    <p class="refund">উপকারে না আসলে সম্পূর্ণ টাকা ফেরত!</p>
     <div class="hero-copy">
-      <p class="narr">মলম, তেল, শ্যাম্পু, ঘরোয়া রেমেডি অনেক কিছু ট্রাই করেছেন? <b>এবার বেছে নিন আসল সমাধান।</b></p>
+      <p class="narr">মলম, তেল, শ্যাম্পু, ঘরোয়া রেমেডি অনেক কিছু ট্রাই করেছেন? এবার বেছে নিন আসল সমাধান।</p>
       <h1>সোরিয়াসিস, খুশকি ও ফাংগাল ইনফেকশন <span>দূর করতে স্ক্যাল্প কেয়ার কম্বো।</span></h1>
     </div>
     <a href="#order" class="btn-cta" data-order-cta="hero">এখনই অর্ডার করুন {!! $arrow !!}</a>
@@ -115,7 +115,7 @@
 <section data-section="symptoms" class="sec">
   <div class="wrap">
     <header class="sh">
-      <h2>আপনার স্ক্যাল্পে কি এই <span class="accent">লক্ষণগুলো</span> আছে?</h2>
+      <h2>আপনার স্ক্যাল্পে কি এই লক্ষণগুলো আছে?</h2>
       <p class="sub">লক্ষণগুলো মিলে গেলে আর দেরি করবেন না, ইনফেকশন বাড়তে দেবেন না।</p>
     </header>
     <div class="grid4" data-lb-group="symptoms">
@@ -140,10 +140,9 @@
         <button type="button" class="shot" data-lb="{{ $img }}" data-lb-cap="Scalp Care Combo" aria-label="ছবি বড় করে দেখুন">
           <img src="{{ $img }}" alt="{{ $product->name }}" width="800" height="800" loading="lazy" decoding="async">
         </button>
-        <span class="prod-badge">{!! $shield !!} BCSIR &amp; BSTI Certified</span>
       </div>
       <div>
-        <h2 class="eff-h">স্ক্যাল্প কেয়ার কম্বো-এর <span class="accent">কার্যকারিতা:</span></h2>
+        <h2 class="eff-h">স্ক্যাল্প কেয়ার কম্বো-এর কার্যকারিতা:</h2>
         <ul class="eff">
           @foreach($benefits as $b)<li>{!! $check !!}<span>{{ $b }}</span></li>@endforeach
         </ul>
@@ -157,7 +156,7 @@
 <section data-section="videos" class="sec dark">
   <div class="wrap">
     <header class="sh">
-      <h2>গ্রাহকদের <span class="accent">ভিডিও রিভিউ</span></h2>
+      <h2>গ্রাহকদের ভিডিও রিভিউ</h2>
       <p class="sub">যারা ব্যবহার করেছেন, তাদের মুখ থেকেই শুনুন সত্যতা</p>
     </header>
     <div class="vgrid">
@@ -194,28 +193,16 @@
 <section data-section="certs" class="sec sage" id="certs">
   <div class="wrap">
     <header class="sh">
-      <p class="kicker"><i></i>১০০% পরীক্ষিত এবং অনুমোদিত</p>
-      <h2>আমাদের <span class="accent">সার্টিফিকেশন ও গুণমান</span> নিশ্চিতকরণ</h2>
+      <p class="eyebrow">১০০% পরীক্ষিত এবং অনুমোদিত</p>
+      <h2>আমাদের সার্টিফিকেশন ও গুণমান নিশ্চিতকরণ</h2>
       <p class="sub">আমাদের স্ক্যাল্প কেয়ার কম্বো পণ্যটি বাংলাদেশের শীর্ষস্থানীয় সরকারি প্রতিষ্ঠান দ্বারা পরীক্ষিত এবং অনুমোদিত।</p>
     </header>
-    <div class="authority">
-      <div class="auth">
-        <span class="auth-logo"><img src="{{ $bcsir }}" alt="BCSIR logo" width="84" height="84" loading="lazy"></span>
-        <b>BCSIR</b><span>ল্যাবে পরীক্ষিত</span>
-        <em>{!! $shield !!} Tested</em>
-      </div>
-      <div class="auth">
-        <span class="auth-logo"><img src="{{ $bsti }}" alt="BSTI logo" width="96" height="67" loading="lazy"></span>
-        <b>BSTI</b><span>লাইসেন্সপ্রাপ্ত</span>
-        <em>{!! $shield !!} Certified</em>
-      </div>
-    </div>
+    <div class="cert-logos" aria-label="BCSIR ও BSTI"><img src="{{ $bcsir }}" alt="BCSIR logo" width="40" height="40" loading="lazy"><img src="{{ $bsti }}" alt="BSTI logo" width="46" height="32" loading="lazy"></div>
     <div class="certs" data-lb-group="certs">
       @foreach($certs as [$file, $org, $title, $rows, $text])
       <article class="cert">
         <button type="button" class="shot" data-lb="{{ asset('images/hh/'.$file) }}" data-lb-cap="{{ $title }} · {{ $text }}" aria-label="{{ $title }} বড় করে দেখুন">
           <img src="{{ asset('images/hh/'.$file) }}" alt="{{ $title }}" loading="lazy" decoding="async" width="400" height="560">
-          <span class="cert-mark"><img src="{{ $org === 'bsti' ? $bsti : $bcsir }}" alt="" width="34" height="34"></span>
         </button>
         <h3>{{ $title }}</h3>
         <dl>@foreach($rows as [$k, $v])<dt>{{ $k }}:</dt><dd>{{ $v }}</dd>@endforeach</dl>
@@ -247,12 +234,9 @@
       </div>
     </div>
 
-    <h2 class="why-h">আমাদের থেকেই <span class="accent">কেন নিবেন?</span></h2>
+    <h2 class="why-h">আমাদের থেকেই কেন নিবেন?</h2>
     <ul class="trust">
-      <li class="trust-cert">
-        <span class="ti duo"><img src="{{ $bcsir }}" alt="BCSIR" width="34" height="34" loading="lazy"><img src="{{ $bsti }}" alt="BSTI" width="40" height="28" loading="lazy"></span>
-        <b>BCSIR এবং BSTI Certified</b>
-      </li>
+      <li><span class="ti">{!! $shield !!}</span><b>BCSIR এবং BSTI</b><span>Certified</span></li>
       <li><span class="ti"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20 3C10 3 4 8 4 15c0 1.8.5 3.4 1.3 4.7L3.6 21.4 5 22.8l1.7-1.7A8 8 0 0 0 11 22c7 0 10-7 9-19zM11 20c-1 0-2-.2-2.8-.6C10 15 13 12 17 10c-4.6 1.2-8 4.3-9.9 8.1A6 6 0 0 1 6 15c0-5 4-9.6 12-10-.1 8.6-2.8 15-7 15z"/></svg></span><b>১০০%</b><span>প্রাকৃতিক ও সাইড-ইফেক্ট মুক্ত।</span></li>
       <li><span class="ti"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 4a8 8 0 0 1 7.7 6H22l-3.5 4-3.5-4h2.6A6 6 0 1 0 12 18a6 6 0 0 0 4.2-1.7l1.4 1.4A8 8 0 1 1 12 4zm-1 4h2v4.4l3 1.8-1 1.7-4-2.4z"/></svg></span><b>১৫</b><span>থেকে ৩০ দিনে কাজ না হলে মানি ব্যাক গ্যারান্টি!</span></li>
       <li><span class="ti"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15.9V19h-2v-1.1c-1.6-.3-3-1.3-3.1-3h2c.1.9.8 1.5 2.1 1.5 1.4 0 1.7-.7 1.7-1.1 0-.6-.3-1.1-1.9-1.5-1.8-.4-3-1.2-3-2.7 0-1.3 1-2.2 2.2-2.5V7.5h2v1.1c1.4.3 2.2 1.4 2.3 2.6h-2c0-.8-.5-1.4-1.6-1.4s-1.6.5-1.6 1.1c0 .5.4.9 1.9 1.3s3 1 3 2.9c0 1.4-1 2.3-2.4 2.6z"/></svg></span><b>ক্যাশ অন ডেলিভারি</b><span>প্রোডাক্ট হাতে পেয়ে, কোয়ালিটি চেক করে পেমেন্ট করার সুবিধা।</span></li>
@@ -264,7 +248,7 @@
 <section data-section="order" class="sec order-sec" id="order">
   <div class="wrap narrow">
     <header class="sh">
-      <h2>অর্ডার করতে <span class="accent">ফর্মটি পূরণ করুন</span></h2>
+      <h2>অর্ডার করতে ফর্মটি পূরণ করুন</h2>
     </header>
     @if($recentOrder)
     <div class="ordered" id="alreadyOrdered" data-clarity-mask="true">
@@ -324,7 +308,7 @@
 {{-- ── Contact ───────────────────────────────────────────────── --}}
 <section data-section="contact" class="sec contact-sec">
   <div class="wrap narrow center">
-    <h2>যেকোনো প্রয়োজনে <span class="accent">যোগাযোগ করুন</span></h2>
+    <h2>যেকোনো প্রয়োজনে যোগাযোগ করুন</h2>
     <div class="contact">
       @if($messenger)<a class="c-msg" href="{{ $messenger }}" target="_blank" rel="noopener" data-clarity-event="messenger_click">মেসেঞ্জারে মেসেজ করুন</a>@endif
       @if($waLink)<a class="c-wa" href="{{ $waLink }}" target="_blank" rel="noopener" data-clarity-event="whatsapp_click">WhatsApp করুন</a>@endif
