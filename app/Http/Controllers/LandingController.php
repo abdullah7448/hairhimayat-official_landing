@@ -67,6 +67,7 @@ class LandingController extends Controller
         ];
 
         $meta->resendPurchases();
+        $meta->sendDueIncomplete();
 
         $recentOrder = OrderGuard::recentOrder($request);
         $tester = OrderGuard::isTester($request);

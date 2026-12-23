@@ -56,6 +56,7 @@ class TrackingController extends Controller
         $event = $factory->fromBrowserRequest($request, $data['event_name'], $data['event_id'], $data['source_url'], $product, $package, (int) ($data['quantity'] ?? 1), $custom ? array_intersect_key($data['params'] ?? [], array_flip(['section', 'video_id', 'percent', 'button', 'visits'])) : []);
         $row = $meta->record($event, 'browser', null, true);
         $meta->dispatch($row);
+        $meta->sendDueIncomplete();
 
         return response()->json(['queued' => (bool) $row]);
     }

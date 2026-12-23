@@ -108,6 +108,42 @@ class MetaTracker
         }
     }
 
+    /** Minutes an IncompleteOrder waits before it is sent; an order placed in that time cancels it. */
+    public const INCOMPLETE_DELAY = 20;
+
+    /**
+     * Sends IncompleteOrder events that have waited INCOMPLETE_DELAY minutes. Ones whose visitor ordered in the meantime
+     * (failed order converted) are skipped, so buyers never receive this event. Runs after landing page and tracking
+     * responses, at most once a minute: no cron needed.
+     */
+    public function sendDueIncomplete(): void
+    {
+        try {
+            if (! Cache::add('meta.due_incomplete', 1, 60)) {
+                return;
+            }
+            $due = TrackingEvent::where('event_name', 'IncompleteOrder')->where('status', 'pending')
+                ->where('created_at', '<=', now()->subMinutes(self::INCOMPLETE_DELAY))
+                ->orderBy('id')->limit(20)->get(['id', 'event_id', 'created_at']);
+            foreach ($due as $e) {
+                $failed = \App\Models\FailedOrder::find((int) substr($e->event_id, strlen('incomplete.')));
+                $reason = match (true) {
+                    ! $failed => 'Failed order deleted',
+                    (bool) $failed->converted_order_id => 'Ordered later: not an incomplete order',
+                    $e->created_at < now()->subDays(6) => 'Too old for Meta',
+                    default => null,
+                };
+                if ($reason) {
+                    TrackingEvent::whereKey($e->id)->where('status', 'pending')->update(['status' => 'skipped', 'last_error' => $reason]);
+                } else {
+                    SendMetaEvent::dispatchAfterResponse($e->id);
+                }
+            }
+        } catch (\Throwable $e) {
+            report($e); // must never break the page
+        }
+    }
+
     private function isDuplicate(QueryException $e): bool
     {
         return in_array($e->errorInfo[1] ?? null, [1062, 19], true) || str_contains($e->getMessage(), 'UNIQUE');

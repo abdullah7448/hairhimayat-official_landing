@@ -203,7 +203,9 @@ class OrderService
         if ($failed->wasRecentlyCreated) {
             $this->quietly(fn () => $this->visitors->orderFailed($failed));
             if ($reason === 'abandoned' && $this->meta->eventEnabled('IncompleteOrder') && Consent::allowsMarketing($request)) {
-                $this->quietly(fn () => $this->meta->dispatch($this->meta->record(app(EventFactory::class)->incompleteOrder($failed, $request), 'server')));
+                // Stored now, sent later (MetaTracker::sendDueIncomplete): a visitor who only switched apps and then orders
+                // must not land in an "incomplete order" audience.
+                $this->quietly(fn () => $this->meta->record(app(EventFactory::class)->incompleteOrder($failed, $request), 'server'));
             }
             $this->sendToBizmation(fn () => $this->bizmation->syncFailedOrder($failed));
         }
