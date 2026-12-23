@@ -12,7 +12,12 @@ class SafeData
     /** Page sections / order buttons Meta may be told about. Not listed: symptoms, facts, efficacy. */
     public const SECTIONS = ['header', 'hero', 'videos', 'reviews', 'certs', 'package', 'order', 'contact', 'support', 'howto', 'sticky'];
 
-    private const HEALTH = '/psori|derma(?!fis)|eczema|fung|infect|ringworm|dandruff|itch|disease|symptom|treat|cure|medic|heal|সোরিয়াসিস|সোরিয়াসিস|একজিমা|ফাঙ্গাল|ফাংগাল|ফাঙ্গাস|ছত্রাক|দাদ|ইনফেকশন|সংক্রমণ|খুশকি|চুলকানি|রোগ|চিকিৎসা|লক্ষণ/iu';
+    /** Words that point to a condition (English + Bangla). Shared with the browser (landing.js) as a JS RegExp source. */
+    public const HEALTH_SOURCE = 'psori|derma(?!fis)|eczema|fung|infect|ringworm|dandruff|itch|disease|symptom|treat|cure|medic|heal|allerg|alopecia|acne|pimple|wound|lesion|rash'
+        .'|সোরিয়াসিস|সোরিয়াসিস|একজিমা|ফাঙ্গাল|ফাংগাল|ফাঙ্গাস|ছত্রাক|দাদ|ইনফেকশন|সংক্রমণ|খুশকি|চুলকানি|রোগ|চিকিৎসা|লক্ষণ'
+        .'|এলার্জি|অ্যালার্জি|অ্যালার্জি|ফুঁসকুড়ি|ফুসকুড়ি|ক্ষত|ব্যথা';
+
+    private const HEALTH = '/'.self::HEALTH_SOURCE.'/iu';
 
     /** The text, or null when it mentions a health topic. */
     public static function text(?string $v): ?string

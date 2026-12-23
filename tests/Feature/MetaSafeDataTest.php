@@ -66,9 +66,18 @@ class MetaSafeDataTest extends TestCase
     {
         $this->assertSame('Scalp Care Combo', SafeData::text('Scalp Care Combo'));
         $this->assertSame('Dermafis Combo', SafeData::text('Dermafis Combo'));
-        foreach (['Infection Healer', 'সোরিয়াসিস কম্বো', 'Fungal care', 'খুশকি'] as $t) {
+        foreach (['Infection Healer', 'সোরিয়াসিস কম্বো', 'Fungal care', 'খুশকি', 'Allergy relief', 'এলার্জি', 'Acne'] as $t) {
             $this->assertNull(SafeData::text($t), $t);
         }
         $this->assertSame('https://x.com/', SafeData::url('https://x.com/?utm_campaign=a#b'));
+    }
+
+    public function test_landing_page_gives_the_browser_the_same_word_filter(): void
+    {
+        $this->seedStore();
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString(json_encode(SafeData::HEALTH_SOURCE, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $html);
+        // Same pattern compiles as a JS RegExp: no PHP-only syntax.
+        $this->assertDoesNotMatchRegularExpression('/\(\?[<P]|\\[pPX]/', SafeData::HEALTH_SOURCE);
     }
 }

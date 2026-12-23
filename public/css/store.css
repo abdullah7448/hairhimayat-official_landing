@@ -639,3 +639,14 @@ body{color:#1F2937}
 /* package header: flat site green instead of the dark gradient */
 .pkg-head{background:#15803D;box-shadow:none}
 .pkg{border-color:#15803D}
+
+/* ══ Glossy flash: a light streak sweeps across the round green buttons every few seconds ══
+   Colour stays flat #15803D; only the moving shine (::after) is added. overflow:hidden keeps it inside the pill. */
+.btn-cta,.so-btn,.place,.nav-cta{position:relative;overflow:hidden;isolation:isolate}
+.btn-cta::after,.so-btn::after,.place::after,.nav-cta::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:30%;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%);
+  transform:translateX(-200%) skewX(-20deg);animation:btnFlash 3s ease-in-out infinite;pointer-events:none;z-index:1}
+.so-btn::after,.nav-cta::after{animation-delay:1.2s}
+@keyframes btnFlash{0%{transform:translateX(-200%) skewX(-20deg)}45%,100%{transform:translateX(450%) skewX(-20deg)}}
+.place:disabled::after{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){.btn-cta::after,.so-btn::after,.place::after,.nav-cta::after{animation:none;opacity:0}}

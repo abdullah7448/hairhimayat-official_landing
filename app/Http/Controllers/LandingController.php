@@ -43,6 +43,8 @@ class LandingController extends Controller
             'events' => collect([...EventFactory::BROWSER_EVENTS, ...EventFactory::CUSTOM_EVENTS])->mapWithKeys(fn ($e) => [$e => $meta->eventEnabled($e)])->all(),
             // What the browser Pixel may send, same rules as the Conversions API copy.
             'metaSections' => SafeData::SECTIONS,
+            // Campaign / ad names in the page address that match this are removed before the Pixel loads.
+            'healthPattern' => SafeData::HEALTH_SOURCE,
             'metaName' => SafeData::text($product->name),
             'metaCategory' => SafeData::text($product->category?->name),
             'clarityId' => $settings->bool('clarity.enabled') ? (string) setting('clarity.project_id') : null,

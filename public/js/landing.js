@@ -129,6 +129,7 @@
     if (trackersLoaded || !consentAllowed()) return;
     trackersLoaded = true;
     if (T.pixelId) {
+      cleanAddress();
       /* Official Meta Pixel base code */
       !function (f, b, e, v, n, t, s) {
         if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
@@ -154,6 +155,21 @@
       if (T.consentMode !== 'off') window.clarity('consent');
     }
     track('PageView');
+  }
+
+  /* The Pixel always sends the page address. Campaign / ad names in it (utm_campaign=psoriasis…) would tell Meta
+     about a health topic, so such parameters are removed first. The server already stored the UTM tags
+     (CaptureAttribution) on this request; fbclid and neutral parameters stay. */
+  function cleanAddress() {
+    try {
+      if (!T.healthPattern || !location.search || !window.URLSearchParams || !history.replaceState) return;
+      var re = new RegExp(T.healthPattern, 'i'), q = new URLSearchParams(location.search), drop = [];
+      q.forEach(function (v, k) { if (re.test(k) || re.test(v)) drop.push(k); });
+      if (!drop.length) return;
+      drop.forEach(function (k) { q.delete(k); });
+      var s = q.toString();
+      history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    } catch (e) {}
   }
 
   function matching() {
