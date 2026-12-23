@@ -21,7 +21,40 @@
   $logo = asset('images/hedaaya-logo.png');
   $bsti = asset('images/certs/bsti-logo.svg');
   $bcsir = asset('images/certs/bcsir-logo.webp');
+  // ── Hero video. Click-to-play facade: only the thumbnail loads until the visitor taps it.
+  $heroVid = 'S1hsY1Xqlfk';
+  // ➕ OPTIONAL — CUSTOM HERO THUMBNAIL: save your own designed thumbnail as public/images/hero-video-thumb.webp
+  //    (16:9, 1280×720, under ~80 KB). While that file does not exist, the YouTube thumbnail is used.
+  $heroThumb = is_file(public_path('images/hero-video-thumb.webp')) ? asset('images/hero-video-thumb.webp') : null;
+
+  // ── Customer video reviews (lower section). Same facade: thumbnails only, the player loads on click.
   $yt = ['lQCJ1CFmtpY', 'mPU4hhvIBnk', 'sN00O873pys', 'wdxkeq0lYmM', 'Q1_7VwlMXcQ', 'caxQchGIop4', 'DX5xse-KZA8', 'ezxMXv4qs2k'];
+  // ➕ PLACEHOLDER — NEW YOUTUBE REVIEW VIDEOS: paste a video ID (e.g. 'lQCJ1CFmtpY') or a full link
+  //    (youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/…) between the quotes. Empty slots are not shown.
+  $ytExtra = [
+    '', // ← new YouTube review video 9
+    '', // ← new YouTube review video 10
+    '', // ← new YouTube review video 11
+  ];
+  $ytId = fn ($v) => preg_match('~(?:^|v=|youtu\.be/|shorts/|embed/)([A-Za-z0-9_-]{11})(?:$|[?&/#])~', trim((string) $v), $m) ? $m[1] : null;
+  $yt = array_values(array_unique([...$yt, ...array_filter(array_map($ytId, $ytExtra))]));
+
+  // ── Screenshot reviews: review1–6 are the current ones.
+  // ➕ PLACEHOLDER — NEW SCREENSHOT REVIEWS: save each screenshot at the path below (portrait, ~640 px wide, .webp),
+  //    or replace the path with a full https:// image URL. A slot whose file does not exist yet is not shown.
+  $reviewExtra = [
+    'images/reviews/review7.webp', // ← new screenshot review 7
+    'images/reviews/review8.webp', // ← new screenshot review 8
+    'images/reviews/review9.webp', // ← new screenshot review 9
+  ];
+  $reviews = array_map(fn ($i) => asset('images/hh/review'.$i.'.webp'), range(1, 6));
+  foreach ($reviewExtra as $r) {
+      if (str_starts_with($r, 'https://')) {
+          $reviews[] = $r;
+      } elseif ($r !== '' && is_file(public_path($r))) {
+          $reviews[] = asset($r);
+      }
+  }
   $symptoms = [
     ['problem4.webp', 'শুকনো ও সাদা চামড়ার স্তর'],
     ['problem3.webp', 'চুলকানি ও ক্ষত সৃষ্টি হওয়া'],
@@ -69,7 +102,11 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
 <link rel="dns-prefetch" href="https://www.youtube.com">
-<link rel="preload" as="image" href="https://i.ytimg.com/vi/S1hsY1Xqlfk/hqdefault.jpg" fetchpriority="high">
+@if($heroThumb)
+<link rel="preload" as="image" href="{{ $heroThumb }}" fetchpriority="high">
+@else
+<link rel="preload" as="image" href="https://i.ytimg.com/vi/{{ $heroVid }}/hqdefault.jpg" imagesrcset="https://i.ytimg.com/vi/{{ $heroVid }}/hqdefault.jpg 480w, https://i.ytimg.com/vi/{{ $heroVid }}/maxresdefault.jpg 1280w" imagesizes="(min-width: 760px) 720px, 100vw" fetchpriority="high">
+@endif
 @endsection
 
 @section('body')
@@ -88,24 +125,31 @@
 <section data-section="hero" class="hero">
   <div class="wrap narrow hero-col">
     <div class="hero-top">
-      <p class="ht-h"><span>৩০ দিনের</span> মানি ব্যাক গ্যারান্টি!</p>
-      <p class="ht-sub">১৫ থেকে ৩০ দিনে <b>৯৯.৯৯% রেজাল্ট!</b></p>
+      <p class="ht-h"><span class="hl">৩০ দিনের</span> মানি ব্যাক গ্যারান্টি!</p>
+      <p class="ht-sub">মাত্র ১৫ থেকে ৩০ দিনে <b class="hl">৯৮.২% ব্যবহারকারী</b> রেজাল্ট পেয়েছেন</p>
     </div>
     <div class="video-box">
-      <button type="button" class="yt" data-yt="S1hsY1Xqlfk" data-title="Hero ভিডিও" aria-label="ভিডিও চালু করুন">
-        <img src="https://i.ytimg.com/vi/S1hsY1Xqlfk/hqdefault.jpg" alt="" width="480" height="360" fetchpriority="high">
-        <span class="play" aria-hidden="true"></span>
+      <button type="button" class="yt yt-hero" data-yt="{{ $heroVid }}" data-title="Hero ভিডিও" aria-label="ক্লিক করে ভিডিওটি দেখুন">
+        @if($heroThumb)
+        <img src="{{ $heroThumb }}" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+        @else
+        <img src="https://i.ytimg.com/vi/{{ $heroVid }}/hqdefault.jpg" srcset="https://i.ytimg.com/vi/{{ $heroVid }}/hqdefault.jpg 480w, https://i.ytimg.com/vi/{{ $heroVid }}/maxresdefault.jpg 1280w" sizes="(min-width: 760px) 720px, 100vw" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+        @endif
+        <span class="yt-shade" aria-hidden="true"></span>
+        <span class="yt-chip" aria-hidden="true"><i></i>ভিডিওতে দেখুন</span>
+        <span class="play play-hero" aria-hidden="true"><i></i><i></i></span>
+        <span class="yt-cap" aria-hidden="true"><b>ক্লিক করে ভিডিওটি দেখুন</b><small>অর্ডার করার আগে একবার দেখে নিন</small></span>
       </button>
     </div>
-    <a href="#certs" class="certified" aria-label="BCSIR & BSTI Certified — সার্টিফিকেট দেখুন">
-      <span class="seal"><img src="{{ $bcsir }}" alt="BCSIR logo" width="36" height="36"></span>
-      <span class="seal"><img src="{{ $bsti }}" alt="BSTI logo" width="36" height="25"></span>
-      <span class="certified-txt"><b>BCSIR &amp; BSTI</b><span>{!! $shield !!} Certified</span></span>
+    <a href="#certs" class="seal-row" aria-label="BCSIR & BSTI Certified — সার্টিফিকেট দেখুন">
+      <span class="medal"><span><img src="{{ $bcsir }}" alt="BCSIR logo" width="40" height="40"></span></span>
+      <span class="medal"><span><img src="{{ $bsti }}" alt="BSTI logo" width="40" height="28"></span></span>
+      <span class="seal-txt"><b>BCSIR &amp; BSTI</b><span class="ribbon">{!! $shield !!} CERTIFIED</span></span>
     </a>
-    <p class="refund">উপকারে না আসলে সম্পূর্ণ টাকা ফেরত!</p>
+    <p class="refund">উপকারে না আসলে <span class="hl">সম্পূর্ণ টাকা ফেরত!</span></p>
     <div class="hero-copy">
       <p class="narr">মলম, তেল, শ্যাম্পু, ঘরোয়া রেমেডি অনেক কিছু ট্রাই করেছেন? এবার বেছে নিন আসল সমাধান।</p>
-      <h1>সোরিয়াসিস, খুশকি ও ফাংগাল ইনফেকশন <span>দূর করতে স্ক্যাল্প কেয়ার কম্বো।</span></h1>
+      <h1>সোরিয়াসিস, খুশকি ও ফাংগাল ইনফেকশন <span>দূর করতে <span class="hl">স্ক্যাল্প কেয়ার কম্বো।</span></span></h1>
     </div>
     <a href="#order" class="btn-cta" data-order-cta="hero">এখনই অর্ডার করুন {!! $arrow !!}</a>
   </div>
@@ -115,7 +159,7 @@
 <section data-section="symptoms" class="sec">
   <div class="wrap">
     <header class="sh">
-      <h2>আপনার স্ক্যাল্পে কি এই লক্ষণগুলো আছে?</h2>
+      <h2>আপনার স্ক্যাল্পে কি এই <span class="hl">লক্ষণগুলো</span> আছে?</h2>
       <p class="sub">লক্ষণগুলো মিলে গেলে আর দেরি করবেন না, ইনফেকশন বাড়তে দেবেন না।</p>
     </header>
     <div class="grid4" data-lb-group="symptoms">
@@ -142,7 +186,7 @@
         </button>
       </div>
       <div>
-        <h2 class="eff-h">স্ক্যাল্প কেয়ার কম্বো-এর কার্যকারিতা:</h2>
+        <h2 class="eff-h">স্ক্যাল্প কেয়ার কম্বো-এর <span class="hl">কার্যকারিতা:</span></h2>
         <ul class="eff">
           @foreach($benefits as $b)<li>{!! $check !!}<span>{{ $b }}</span></li>@endforeach
         </ul>
@@ -156,7 +200,7 @@
 <section data-section="videos" class="sec dark">
   <div class="wrap">
     <header class="sh">
-      <h2>গ্রাহকদের ভিডিও রিভিউ</h2>
+      <h2>গ্রাহকদের <span class="hl">ভিডিও রিভিউ</span></h2>
       <p class="sub">যারা ব্যবহার করেছেন, তাদের মুখ থেকেই শুনুন সত্যতা</p>
     </header>
     <div class="vgrid">
@@ -175,14 +219,14 @@
 <section data-section="reviews" class="sec">
   <div class="wrap">
     <header class="sh">
-      <h2>আমাদের রয়েছে <span class="accent big">৯৩,০০০+</span> পজিটিভ রিভিউ</h2>
+      <h2>আমাদের রয়েছে <span class="hl big">৯৩,০০০+</span> পজিটিভ রিভিউ</h2>
     </header>
     <div class="hscroll" data-lb-group="reviews">
-      @for($i = 1; $i <= 6; $i++)
-      <button type="button" class="shot" data-lb="{{ asset('images/hh/review'.$i.'.webp') }}" data-lb-cap="গ্রাহকের রিভিউ" aria-label="রিভিউ {{ $i }} বড় করে দেখুন">
-        <img src="{{ asset('images/hh/review'.$i.'.webp') }}" alt="গ্রাহকের রিভিউ {{ $i }}" loading="lazy" decoding="async" width="320" height="560">
+      @foreach($reviews as $src)
+      <button type="button" class="shot" data-lb="{{ $src }}" data-lb-cap="গ্রাহকের রিভিউ" aria-label="রিভিউ {{ $loop->iteration }} বড় করে দেখুন">
+        <img src="{{ $src }}" alt="গ্রাহকের রিভিউ {{ $loop->iteration }}" loading="lazy" decoding="async" width="320" height="560">
       </button>
-      @endfor
+      @endforeach
     </div>
     <p class="swipe-hint" aria-hidden="true">← স্লাইড করুন →</p>
     <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="reviews">অর্ডার করুন {!! $arrow !!}</a></div>
@@ -194,10 +238,13 @@
   <div class="wrap">
     <header class="sh">
       <p class="eyebrow">১০০% পরীক্ষিত এবং অনুমোদিত</p>
-      <h2>আমাদের সার্টিফিকেশন ও গুণমান নিশ্চিতকরণ</h2>
+      <h2>আমাদের <span class="hl">সার্টিফিকেশন ও গুণমান</span> নিশ্চিতকরণ</h2>
       <p class="sub">আমাদের স্ক্যাল্প কেয়ার কম্বো পণ্যটি বাংলাদেশের শীর্ষস্থানীয় সরকারি প্রতিষ্ঠান দ্বারা পরীক্ষিত এবং অনুমোদিত।</p>
     </header>
-    <div class="cert-logos" aria-label="BCSIR ও BSTI"><img src="{{ $bcsir }}" alt="BCSIR logo" width="40" height="40" loading="lazy"><img src="{{ $bsti }}" alt="BSTI logo" width="46" height="32" loading="lazy"></div>
+    <div class="auth-row">
+      <div class="auth-seal"><span class="medal lg"><span><img src="{{ $bcsir }}" alt="BCSIR logo" width="60" height="60" loading="lazy"></span></span><b>BCSIR</b><small>ল্যাবে পরীক্ষিত</small></div>
+      <div class="auth-seal"><span class="medal lg"><span><img src="{{ $bsti }}" alt="BSTI logo" width="60" height="42" loading="lazy"></span></span><b>BSTI</b><small>লাইসেন্সপ্রাপ্ত</small></div>
+    </div>
     <div class="certs" data-lb-group="certs">
       @foreach($certs as [$file, $org, $title, $rows, $text])
       <article class="cert">
@@ -234,7 +281,7 @@
       </div>
     </div>
 
-    <h2 class="why-h">আমাদের থেকেই কেন নিবেন?</h2>
+    <h2 class="why-h">আমাদের থেকেই <span class="hl">কেন নিবেন?</span></h2>
     <ul class="trust">
       <li><span class="ti">{!! $shield !!}</span><b>BCSIR এবং BSTI</b><span>Certified</span></li>
       <li><span class="ti"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20 3C10 3 4 8 4 15c0 1.8.5 3.4 1.3 4.7L3.6 21.4 5 22.8l1.7-1.7A8 8 0 0 0 11 22c7 0 10-7 9-19zM11 20c-1 0-2-.2-2.8-.6C10 15 13 12 17 10c-4.6 1.2-8 4.3-9.9 8.1A6 6 0 0 1 6 15c0-5 4-9.6 12-10-.1 8.6-2.8 15-7 15z"/></svg></span><b>১০০%</b><span>প্রাকৃতিক ও সাইড-ইফেক্ট মুক্ত।</span></li>
@@ -248,7 +295,7 @@
 <section data-section="order" class="sec order-sec" id="order">
   <div class="wrap narrow">
     <header class="sh">
-      <h2>অর্ডার করতে ফর্মটি পূরণ করুন</h2>
+      <h2>অর্ডার করতে <span class="hl">ফর্মটি পূরণ করুন</span></h2>
     </header>
     @if($recentOrder)
     <div class="ordered" id="alreadyOrdered" data-clarity-mask="true">
