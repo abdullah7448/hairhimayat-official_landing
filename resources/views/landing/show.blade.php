@@ -129,16 +129,13 @@
       <p class="ht-sub">মাত্র ১৫ থেকে ৩০ দিনে <b class="hl">৯৮.২% ব্যবহারকারী</b> রেজাল্ট পেয়েছেন</p>
     </div>
     <div class="video-box">
-      <button type="button" class="yt yt-hero" data-yt="{{ $heroVid }}" data-title="Hero ভিডিও" aria-label="ক্লিক করে ভিডিওটি দেখুন">
+      <button type="button" class="yt yt-hero" data-yt="{{ $heroVid }}" data-title="Hero ভিডিও" aria-label="ভিডিও চালু করুন">
         @if($heroThumb)
         <img src="{{ $heroThumb }}" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
         @else
         <img src="https://i.ytimg.com/vi/{{ $heroVid }}/hqdefault.jpg" srcset="https://i.ytimg.com/vi/{{ $heroVid }}/hqdefault.jpg 480w, https://i.ytimg.com/vi/{{ $heroVid }}/maxresdefault.jpg 1280w" sizes="(min-width: 760px) 720px, 100vw" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
         @endif
-        <span class="yt-shade" aria-hidden="true"></span>
-        <span class="yt-chip" aria-hidden="true"><i></i>ভিডিওতে দেখুন</span>
-        <span class="play play-hero" aria-hidden="true"><i></i><i></i></span>
-        <span class="yt-cap" aria-hidden="true"><b>ক্লিক করে ভিডিওটি দেখুন</b><small>অর্ডার করার আগে একবার দেখে নিন</small></span>
+        <span class="play" aria-hidden="true"></span>
       </button>
     </div>
     <a href="#certs" class="seal-row" aria-label="BCSIR & BSTI Certified — সার্টিফিকেট দেখুন">
