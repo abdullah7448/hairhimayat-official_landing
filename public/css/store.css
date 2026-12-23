@@ -605,3 +605,37 @@ body{color:#1F2937}
 .so-btn,.nav-cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.25),0 3px 0 #082C16,0 6px 14px -4px rgba(20,83,45,.5)}
 .btn-cta:active,.so-btn:active,.place:active,.nav-cta:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.25),0 1px 0 #082C16}
 .btn-cta::before,.so-btn::before,.place::before,.nav-cta::before{background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 100%)}
+
+/* Exact hairhimayat-official.com colours (Tailwind palette used there):
+   green-600 #16A34A · green-700 #15803D · green-800 #166534 · green-900 #14532D
+   yellow-300 #FDE047 · yellow-400 #FACC15 · yellow-500 #EAB308 */
+.hl,.hero h1 .hl,.ht-h .hl,.ht-sub .hl{color:#EAB308}
+.sec.dark .hl{color:#FACC15}
+.btn-cta,.so-btn,.place,.nav-cta{color:#FACC15;border-color:#166534;
+  background:linear-gradient(180deg,#16A34A 0%,#15803D 100%)}
+.btn-cta:hover,.so-btn:hover,.place:hover,.nav-cta:hover{color:#FDE047;background:linear-gradient(180deg,#15803D 0%,#166534 100%)}
+.btn-cta,.place{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.18),0 3px 0 #14532D,0 10px 24px -6px rgba(22,163,74,.45)}
+.so-btn,.nav-cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.18),0 3px 0 #14532D,0 6px 16px -4px rgba(22,163,74,.45)}
+.btn-cta:active,.so-btn:active,.place:active,.nav-cta:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.2),0 1px 0 #14532D}
+
+/* ══ Flat colours exactly as on hairhimayat-official.com ══════════
+   Buttons: flat green #15803D, white text, pill shape, cart icon first, soft green shadow — no gradient, shine or dark ledge.
+   Yellow: flat #FACC15 with dark text #0F172A. The bounce animation stays. */
+.btn-cta,.so-btn,.place,.nav-cta{background:#15803D;color:#fff;border:0;border-radius:999px;text-shadow:none;
+  box-shadow:0 12px 26px -8px rgba(21,128,61,.45)}
+.btn-cta:hover,.so-btn:hover,.place:hover,.nav-cta:hover{background:#166534;color:#fff}
+.btn-cta:active,.so-btn:active,.place:active,.nav-cta:active{box-shadow:0 4px 10px -4px rgba(21,128,61,.45)}
+.btn-cta::before,.so-btn::before,.place::before,.nav-cta::before,
+.btn-cta::after,.so-btn::after,.place::after,.nav-cta::after{content:none;animation:none}
+.btn-cta{gap:10px}
+.btn-cta svg{order:-1;transform:none}
+.btn-cta:hover svg{transform:none}
+.place{border-radius:999px}
+
+/* yellow pieces: flat */
+.ribbon{background:#FACC15;color:#0F172A;text-shadow:none}
+.offer b{background:#FACC15;color:#0F172A;border:0;text-shadow:none;box-shadow:0 8px 18px -8px rgba(202,138,4,.6)}
+
+/* package header: flat site green instead of the dark gradient */
+.pkg-head{background:#15803D;box-shadow:none}
+.pkg{border-color:#15803D}
